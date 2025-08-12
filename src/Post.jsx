@@ -22,7 +22,10 @@ function Post({
                 </div>
 
                 <Comments comments={post.comments}></Comments>
-                <div className="comment-input-section"></div>
+                <div className="comment-input-section">
+                    <input type="text" value={commentInputs[post.id] || ""} onChange={(e) => updateComment(post.id, e.target.value)} placeholder="write comment" className="comment-input"></input>
+                    <button onClick={() => addComment(post.id)} className="comment-input">Comment</button>
+                </div>
             </div>
         </div>
     );
